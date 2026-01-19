@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  cough-analyzer:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - FLASK_ENV=production
+      - MAX_VIDEO_SIZE_MB=100
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped

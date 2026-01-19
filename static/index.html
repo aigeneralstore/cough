@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童咳嗽分析系统 - AI 辅助诊断</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 免责声明横幅 -->
+    <div class="disclaimer-banner">
+        <div class="disclaimer-icon">⚠️</div>
+        <div class="disclaimer-content">
+            <strong>重要声明：</strong>本系统提供的分析结果仅供参考，不能替代专业医生的诊断和治疗。如有任何健康疑虑，请立即咨询专业医疗机构。本系统不对任何医疗决策负责。
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="header">
+            <h1>🩺 儿童咳嗽分析系统</h1>
+            <p class="subtitle">基于 AI 的咳嗽初步分析工具</p>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <section class="upload-section" id="uploadSection">
+                <div class="card">
+                    <h2>上传咳嗽视频</h2>
+
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📹</div>
+                        <p class="upload-text">点击或拖拽视频文件到此处</p>
+                        <p class="upload-hint">支持格式: MP4, AVI, MOV, MKV, WebM (最大 100MB)</p>
+                        <input type="file" id="videoInput" accept="video/*" hidden>
+                        <button class="btn btn-primary" id="selectFileBtn">选择视频文件</button>
+                    </div>
+
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-preview">
+                            <video id="videoPreview" controls></video>
+                        </div>
+                        <p class="file-name" id="fileName"></p>
+                        <button class="btn btn-secondary btn-small" id="changeFileBtn">更换文件</button>
+                    </div>
+
+                    <div class="description-section">
+                        <label for="description">补充描述（可选）</label>
+                        <textarea
+                            id="description"
+                            placeholder="请描述咳嗽的特征，例如：
+- 咳嗽持续时间
+- 是干咳还是有痰
+- 是否伴有发热、流涕等症状
+- 咳嗽的频率和严重程度
+- 其他需要说明的情况"
+                            rows="6"
+                        ></textarea>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="analyzeBtn" disabled>
+                        <span class="btn-text">开始分析</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span>
+                            分析中...
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 分析结果区域 -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <div class="results-header">
+                        <h2>分析结果</h2>
+                        <button class="btn btn-secondary btn-small" id="newAnalysisBtn">新的分析</button>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <div class="disclaimer-icon-small">⚠️</div>
+                        <p id="disclaimerText"></p>
+                    </div>
+
+                    <div class="analysis-content" id="analysisContent">
+                        <!-- 分析结果将动态插入这里 -->
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" id="printBtn">打印结果</button>
+                        <button class="btn btn-primary" id="consultDoctorBtn">咨询医生</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 错误提示 -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <div class="error-icon">❌</div>
+                <p id="errorText"></p>
+                <button class="btn btn-secondary btn-small" id="closeErrorBtn">关闭</button>
+            </div>
+        </main>
+
+        <!-- 使用说明 -->
+        <section class="info-section">
+            <div class="card">
+                <h3>📖 使用说明</h3>
+                <ol class="instructions">
+                    <li><strong>上传视频：</strong>上传包含儿童咳嗽声音的视频文件</li>
+                    <li><strong>补充描述：</strong>提供更多症状和情况描述（可选但推荐）</li>
+                    <li><strong>AI 分析：</strong>系统将提取音频并使用 AI 进行初步分析</li>
+                    <li><strong>查看结果：</strong>了解可能的病因、严重程度和建议</li>
+                    <li><strong>就医决策：</strong>根据建议决定是否需要就医</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>🚨 紧急情况请立即就医</h3>
+                <ul class="warning-signs">
+                    <li>呼吸困难或呼吸急促</li>
+                    <li>嘴唇或面部发紫</li>
+                    <li>高烧不退（超过 39°C）</li>
+                    <li>剧烈胸痛</li>
+                    <li>咳血或痰中带血</li>
+                    <li>意识模糊或极度嗜睡</li>
+                    <li>婴幼儿拒绝进食或脱水</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 儿童咳嗽分析系统 | 仅供教育和参考用途</p>
+            <p class="footer-disclaimer">本系统不提供医疗诊断服务，所有医疗决策应由专业医生做出</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
